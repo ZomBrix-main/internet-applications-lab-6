@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+    use HasFactory;
+    protected $table = 'posts';
+    public $timestamps = true;
+    protected $fillable = ['id_author', 'title', 'content'];
+
+    public function author()
+    {
+        return $this->belongsTo(Author::class, 'id_author');
+    }
+
+    public function comment()
+    {
+        return $this->hasMany(Comment::class, 'id_post');
+    }
+}
